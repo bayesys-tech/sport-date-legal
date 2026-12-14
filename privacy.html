@@ -524,6 +524,7 @@
     var q = new URLSearchParams(location.search).get('lang');
     if (q && codes.indexOf(q) >= 0) return q;
     var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    if (n === 'nb' || n === 'nn') n = 'no';
     return codes.indexOf(n) >= 0 ? n : 'en';
   }
   function show(code) {
